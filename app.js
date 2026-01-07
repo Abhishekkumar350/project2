@@ -14,14 +14,16 @@ app.use(express.json());
 const tours = JSON.parse(
   fs.readFileSync(`${__dirname}/dev-data/data/tours-simple.json`)
 );
-app.get('/api/v1/tours/:id', (req, res) => {
+app.get('/api/v1/tours/:id?', (req, res) => {
+  const id = req.params.id * 1;
+  const tour = tours.find((el) => el.id === id);
   console.log(req.params);
   res.status(200).json({
     status: 'success',
-    //results: tours.length,
-    //data: {
-    //  tours,
-    // },
+
+    data: {
+      tour,
+    },
   });
 });
 
