@@ -1,40 +1,15 @@
 const express = require('express');
 const fs = require('fs');
-
-const getAllUsers = (req, res) => {
-  res.status(500).json({
-    status: 'error',
-    message: 'This route is not yet defined!',
-  });
-};
-const getUser = (req, res) => {
-  res.status(500).json({
-    status: 'error',
-    message: 'This route is not yet defined!',
-  });
-};
-const createUser = (req, res) => {
-  res.status(500).json({
-    status: 'error',
-    message: 'This route is not yet defined!',
-  });
-};
-const updateUser = (req, res) => {
-  res.status(500).json({
-    status: 'error',
-    message: 'This route is not yet defined!',
-  });
-};
-const deleteUser = (req, res) => {
-  res.status(500).json({
-    status: 'error',
-    message: 'This route is not yet defined!',
-  });
-};
+const userController = require('./../controllers/userController');
 
 const Router = express.Router();
 
-Router.route('/').get(getAllUsers).post(createUser);
-Router.route('/:id').get(getUser).patch(updateUser).delete(deleteUser);
+Router.route('/')
+  .get(userController.getAllUsers)
+  .post(userController.createUser);
+Router.route('/:id')
+  .get(userController.getUser)
+  .patch(userController.updateUser)
+  .delete(userController.deleteUser);
 
 module.exports = Router;
