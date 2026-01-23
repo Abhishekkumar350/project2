@@ -6,12 +6,10 @@ const router = express.Router();
 router.param('id', tourController.checkID);
 
 //routes
-router
-  .route('/')
+router.route('/')
   .get(tourController.getAllTour)
   .post(tourController.checkBody, tourController.creatTour);
-router
-  .route('/:id')
+router.route('/:id')
   .get(tourController.getTour)
   .delete(tourController.deleteTour);
 module.exports = router;
